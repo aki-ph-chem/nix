@@ -10,6 +10,11 @@
     };
     nixgl.url = "github:nix-community/nixGL";
 
+    # gtk2 is being removed from nixpkgs (NixOS/nixpkgs#410814), but PGOPHER's
+    # prebuilt binary still requires it. Pin the last release branch that
+    # still ships gtk2. See docs/gtk2-pgopher.md for details.
+    nixpkgs-gtk2.url = "github:nixos/nixpkgs/nixos-26.05";
+
     # for secure-boot
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.1.0";
@@ -32,6 +37,26 @@
     containerd-shim-wasmtime-v1 = {
       url = "github:aki-ph-chem/runwasi-flake/feat/containerd-shim-wasmtime-v1";
     };
+
+    # Declarative Agent Skills management (Home Manager module)
+    agent-skills = {
+      url = "github:Kyure-A/agent-skills-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Agent Skills catalogs (the upstream repositories have no flake.nix)
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
+    yomiyasu-skills = {
+      url = "github:nanaism/yomiyasu";
+      flake = false;
+    };
+    ponytail-skills = {
+      url = "github:DietrichGebert/ponytail";
+      flake = false;
+    };
   };
 
   outputs =
@@ -40,6 +65,7 @@
       lanzaboote,
       home-manager,
       nixgl,
+      nixpkgs-gtk2,
       dotfiles,
       pgopher,
       containerd-shim-wasmtime-v1,
