@@ -14,7 +14,9 @@ in
     pkgs.waybar
     pkgs.rofi
     pkgs.kanshi
-    pkgs.waypaper
+    # nixpkgs labels the 2026-01-13 source as 2.8, but it still reports 2.7;
+    # use the real version so pythonMetadataCheckPhase passes.
+    (pkgs.waypaper.overridePythonAttrs (_: { version = "2.7"; }))
   ];
 
   home.file = {

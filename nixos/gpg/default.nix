@@ -26,4 +26,6 @@ in
   services.pcscd.enable = true;
   programs.yubikey-manager.enable = true;
   services.yubikey-agent.enable = true;
+  # niri enables gnome-keyring, which defaults this SSH agent on; yubikey-agent is the one we want.
+  services.gnome.gcr-ssh-agent.enable = false;
 }
