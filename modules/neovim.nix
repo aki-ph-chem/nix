@@ -97,7 +97,13 @@ in
       ## Language server for Markdown
       pkgs.markdown-oxide
       ## CMake Language Servers
-      pkgs.cmake-language-server
+      # cmake-format 0.6.13's wheel is named cmakelang and fails
+      # pythonMetadataCheckPhase; fixed upstream (remove after nixpkgs includes 49514c8).
+      (pkgs.cmake-language-server.override {
+        cmake-format = pkgs.cmake-format.overridePythonAttrs (_: {
+          dontCheckPythonMetadata = true;
+        });
+      })
       ## Language Servers for Python
       pkgs.pyright
       ## Language server for TypeScript & JavaScript
