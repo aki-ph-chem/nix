@@ -7,7 +7,6 @@ let
     home-manager
     nixgl
     nixpkgs
-    dotfiles
     config
     self
     ;
@@ -18,6 +17,7 @@ let
   ];
   # flakeRoot is path which flake.nix exists
   flakeRoot = self.outPath;
+  dotfiles = flakeRoot + "/dotfiles";
   shellConfigs = {
     envVarShell = ''
       # Rust

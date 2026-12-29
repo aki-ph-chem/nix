@@ -22,12 +22,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # GitHub: aki-ph-chem/dotfiles
-    dotfiles = {
-      url = "github:aki-ph-chem/dotfiles/main";
-      flake = false;
-    };
-
     # PGOPHER: aki-ph-chem/pgopher-nixos
     pgopher = {
       url = "github:aki-ph-chem/pgopher-nixos/main";
@@ -66,7 +60,6 @@
       home-manager,
       nixgl,
       nixpkgs-gtk2,
-      dotfiles,
       pgopher,
       containerd-shim-wasmtime-v1,
       self,

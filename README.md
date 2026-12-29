@@ -84,6 +84,7 @@ The configuration files are organized as follows(Folded):
 |------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
 | [`flake.nix`](./flake.nix)                                 | The Entry point and declaration of my configuration. The Home Manager instance is also declared here.            |
 | [`flake.lock`](./flake.lock)                               | The lock file that  guarantees the **reproducibility** of the Flake.                                             |
+| [`dotfiles/`](./dotfiles)                                  | Dotfiles managed directly in this repository (shell, sway, waybar, rofi, wlogout, wezterm, etc.).                |
 | [`hosts/archSway/`](./hosts/archSway)                      | configs for Arch Linux + Sway                                                                                    |
 | [`hosts/archXfce/`](./hosts/archXfce)                      | configs for Arch Linux + Xfce                                                                                    |
 | [`hosts/nixosSwayDesktop/`](./hosts/nixosSwayDesktop)      | configs for NixOS + Sway for Desktop machine                                                                     |
@@ -108,6 +109,9 @@ The configuration files are organized as follows(Folded):
 | [`nixos/virtualisation/`](./nixos/virtualisation)          | Configurations for Docker & libvirt (QEMU/KVM)                                                                   |
 
 </details>
+
+`dotfiles/` is part of this flake's source. Edit files there and rebuild directly. Run `git add` for new
+dotfiles before evaluating the flake; untracked files are not included.
 
 ### 🖼️ Desktop preview
 

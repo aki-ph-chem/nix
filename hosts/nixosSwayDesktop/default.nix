@@ -8,7 +8,6 @@ let
     nixpkgs-gtk2
     home-manager
     self
-    dotfiles
     pgopher
     containerd-shim-wasmtime-v1
     ;
@@ -22,6 +21,7 @@ let
   userName = "aki";
   # flakeRoot is path which flake.nix exists
   flakeRoot = self.outPath;
+  dotfiles = flakeRoot + "/dotfiles";
   swayConfigBase = builtins.readFile "${dotfiles}/sway/config";
   shellConfigs = {
     envVarShell = "";
