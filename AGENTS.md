@@ -31,10 +31,11 @@ docs: add AGENTS.md for commit and build conventions
 
 ## Build verification
 
-Before reporting Nix changes as complete, build every host whose configuration
-imports the changed file. A shared module under `modules/` can affect multiple
-hosts; when unsure, build all four hosts. Evaluation alone is not verification:
-package builds can still fail.
+Before reporting Nix changes as complete, build every host affected by the
+change. A changed module under `modules/` affects each host that imports it;
+changes to `flake.nix`, `flake.lock`, or shared inputs affect all four hosts.
+When unsure, build all four. Evaluation alone is not verification: package
+builds can still fail.
 
 NixOS hosts:
 
