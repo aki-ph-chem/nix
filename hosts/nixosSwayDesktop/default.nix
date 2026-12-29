@@ -63,6 +63,7 @@ nixpkgs.lib.nixosSystem {
           inherit pkgs containerd-shim-wasmtime-v1;
           isAutoStart = true;
         })
+        (import "${flakeRoot}/nixos/cockpit" { inherit pkgs; })
         (import "${flakeRoot}/nixos/nvidia" { inherit pkgs; })
         # Include the results of the hardware scan.
         ./hardware-configuration.nix
@@ -121,6 +122,19 @@ nixpkgs.lib.nixosSystem {
       boot.loader.systemd-boot.enable = true;
       boot.loader.efi.canTouchEfiVariables = true;
       boot.kernelPackages = pkgs.linuxPackages_latest; # Use latest kernel.
+      boot.kernelParams = [ "pcie_aspm=off" ]; # Fix r8169 NIC link instability
+
+      # Disable EEE (Energy Efficient Ethernet) for RTL8125B stability
+      systemd.services.disable-eee = {
+        description = "Disable EEE on enp3s0";
+        wantedBy = [ "network-online.target" ];
+        after = [ "network-online.target" ];
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${pkgs.ethtool}/bin/ethtool --set-eee enp3s0 eee off tx off";
+          RemainAfterExit = true;
+        };
+      };
 
       networking.hostName = "nixos"; # Define your hostname.
       # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -163,7 +177,16 @@ nixpkgs.lib.nixosSystem {
 
       # OpenSSH
       # Enable the OpenSSH daemon.
-      services.openssh.enable = true;
+      services.openssh = {
+        enable = true;
+        settings = {
+          UseDns = false;
+          LogLevel = "VERBOSE";
+          ClientAliveInterval = 60;
+          ClientAliveCountMax = 3;
+          TcpKeepAlive = true;
+        };
+      };
 
       environment.sessionVariables = {
         EDITOR = "nvim";
