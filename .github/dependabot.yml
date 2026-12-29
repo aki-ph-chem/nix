@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: "nix"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    commit-message:
+      prefix: "update(flake)"
+    ignore:
+      # Keep this input on nixos-26.05 because PGOPHER still needs gtk2; the
+      # existing updates.yaml workflow still refreshes it within that branch.
+      # See docs/gtk2-pgopher.md.
+      - dependency-name: "nixpkgs-gtk2"
