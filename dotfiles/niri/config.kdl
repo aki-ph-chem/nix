@@ -95,7 +95,7 @@ window-rule {
     }
 }
 
-spawn-at-startup "bash" "-c" "waybar -c \"$HOME/dotfiles/niri/waybar/config\" -s \"$HOME/dotfiles/niri/waybar/style.css\""
+spawn-at-startup "bash" "-c" "waybar -c \"$HOME/.config/niri/waybar/config\" -s \"$HOME/.config/niri/waybar/style.css\""
 spawn-at-startup "waypaper" "--restore"
 spawn-at-startup "wl-paste" "-t" "text" "--watch" "clipman" "store" "--no-persist"
 spawn-at-startup "fcitx5"

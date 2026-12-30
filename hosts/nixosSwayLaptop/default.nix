@@ -115,6 +115,11 @@ nixpkgs.lib.nixosSystem {
                   exec_always "systemctl --user start sway-session.target"
                 '';
               };
+              # niri
+              ".config/niri" = {
+                source = "${dotfiles}/niri";
+                recursive = true;
+              };
               # waybar
               ".config/waybar" = {
                 source = "${dotfiles}/sway/waybar";
