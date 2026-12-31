@@ -90,6 +90,12 @@ in
     extraArgs = [ "--no-persist" ];
   };
 
+  services.kanshi = {
+    # Keep the shared dotfile configuration at ~/.config/kanshi/config.
+    enable = true;
+    systemdTarget = swaySessionTarget;
+  };
+
   # programs.sway stops its target only after a graceful shutdown. This unit
   # also stops it when the compositor socket disappears on a crash.
   systemd.user.services.sway-session-watch = {
