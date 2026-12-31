@@ -1,0 +1,23 @@
+profile lab {
+    output eDP-1 disable
+    output "Dell Inc. DELL P2422H CBJFBR3"
+}
+
+profile home {
+    output eDP-1 disable
+    output "Iiyama North America PL2493H 1187723012674"
+}
+
+profile home2 {
+    output eDP-1 disable
+    output "iiyama Corporation PL2493H 1187723012674"
+}
+
+profile mirroring {
+    output eDP-1 enable position 0,0
+    output "*"  enable position 0,0
+}
+
+profile default {
+    output eDP-1 enable
+}

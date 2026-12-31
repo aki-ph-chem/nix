@@ -9,7 +9,6 @@ let
     lanzaboote
     home-manager
     self
-    dotfiles
     pgopher
     containerd-shim-wasmtime-v1
     ;
@@ -20,6 +19,7 @@ let
   userName = "aki";
   # flakeRoot is path which flake.nix exists
   flakeRoot = self.outPath;
+  dotfiles = flakeRoot + "/dotfiles";
   swayConfigBase = builtins.readFile "${dotfiles}/sway/config";
   # configs for shell
   shellConfigs = {
@@ -114,6 +114,11 @@ nixpkgs.lib.nixosSystem {
 
                   exec_always "systemctl --user start sway-session.target"
                 '';
+              };
+              # niri
+              ".config/niri" = {
+                source = "${dotfiles}/niri";
+                recursive = true;
               };
               # waybar
               ".config/waybar" = {
