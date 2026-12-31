@@ -89,6 +89,7 @@ nixpkgs.lib.nixosSystem {
               "${flakeRoot}/modules/cli-tools.nix"
               "${flakeRoot}/modules/git.nix"
               "${flakeRoot}/modules/i18n.nix"
+              "${flakeRoot}/modules/sway-gestures.nix"
               "${flakeRoot}/modules/sway-services.nix"
               "${flakeRoot}/modules/nerd-fonts.nix"
               (import "${flakeRoot}/modules/shell.nix" { inherit pkgs shellConfigs; })
@@ -109,9 +110,6 @@ nixpkgs.lib.nixosSystem {
                   ${swayConfigBase}
                   # screen shot by flamegraph
                   bindsym Print exec flameshot gui -p $HOME/Pictures/ScreenShot/
-
-                  # start libinput-gestures
-                  exec libinput-gestures
                 '';
               };
               # niri
@@ -142,10 +140,7 @@ nixpkgs.lib.nixosSystem {
               # config for libinput-gestures
               # ref: https://github.com/bulletmark/libinput-gestures
               ".config/libinput-gestures.conf" = {
-                text = ''
-                  gesture swipe left 3  swaymsg workspace next
-                  gesture swipe right 3 swaymsg workspace prev
-                '';
+                source = "${dotfiles}/sway/libinput-gestures.conf";
               };
 
             };
