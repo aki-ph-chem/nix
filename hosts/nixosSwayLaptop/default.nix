@@ -69,7 +69,6 @@ nixpkgs.lib.nixosSystem {
         (import "${flakeRoot}/nixos/sway" { inherit pkgs userName; })
         "${flakeRoot}/nixos/kanshi"
         "${flakeRoot}/nixos/niri"
-        (import "${flakeRoot}/nixos/sway-related" { inherit pkgs userName; })
         (import "${flakeRoot}/nixos/sound" { inherit pkgs userName; })
         (import "${flakeRoot}/nixos/gpg" { inherit pkgs userName; })
         (import "${flakeRoot}/nixos/polkit" { inherit pkgs; })
@@ -207,7 +206,7 @@ nixpkgs.lib.nixosSystem {
       ];
 
       # Enable touchpad support (enabled default in most desktopManager).
-      # services.libinput.enable = true;
+      services.libinput.enable = true;
 
       # Define a user account. Don't forget to set a password with ‘passwd’.
       users.users."${userName}" = {

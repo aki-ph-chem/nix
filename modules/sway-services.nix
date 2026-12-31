@@ -43,6 +43,16 @@ let
   ];
 in
 {
+  home.packages = with pkgs; [
+    flameshot
+    libinput-gestures
+    swaylock-effects
+    wlogout
+    # nixpkgs labels the 2026-01-13 source as 2.8, but it still reports 2.7;
+    # use the real version so pythonMetadataCheckPhase passes.
+    (waypaper.overridePythonAttrs (_: { version = "2.7"; }))
+  ];
+
   # These services belong to Sway, not to every Wayland session. Binding them
   # to graphical-session.target lets Niri start them as well, and a Sway stop
   # does not stop that target.
