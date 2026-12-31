@@ -1,5 +1,5 @@
 { pkgs, ... }: {
-  # Sway runs kanshi from modules/sway-services.nix. This unit remains for
+  # Sway runs kanshi from nixos/sway/home-services.nix. This unit remains for
   # Niri, whose sessions are still started outside systemd.
   systemd.user.services.kanshi-niri = {
     description = "kanshi daemon for Niri";

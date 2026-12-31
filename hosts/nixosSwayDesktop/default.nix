@@ -76,7 +76,7 @@ nixpkgs.lib.nixosSystem {
               "${flakeRoot}/modules/cli-tools.nix"
               "${flakeRoot}/modules/git.nix"
               "${flakeRoot}/modules/i18n.nix"
-              "${flakeRoot}/modules/sway-services.nix"
+              "${flakeRoot}/nixos/sway/home-services.nix"
               "${flakeRoot}/modules/nerd-fonts.nix"
               (import "${flakeRoot}/modules/shell.nix" { inherit pkgs shellConfigs; })
               (import "${flakeRoot}/modules/wezterm.nix" { inherit dotfiles; })
