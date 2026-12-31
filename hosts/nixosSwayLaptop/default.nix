@@ -89,6 +89,7 @@ nixpkgs.lib.nixosSystem {
               "${flakeRoot}/modules/cli-tools.nix"
               "${flakeRoot}/modules/git.nix"
               "${flakeRoot}/modules/i18n.nix"
+              "${flakeRoot}/modules/sway-services.nix"
               "${flakeRoot}/modules/nerd-fonts.nix"
               (import "${flakeRoot}/modules/shell.nix" { inherit pkgs shellConfigs; })
               (import "${flakeRoot}/modules/wezterm.nix" { inherit dotfiles; })
@@ -111,8 +112,6 @@ nixpkgs.lib.nixosSystem {
 
                   # start libinput-gestures
                   exec libinput-gestures
-
-                  exec_always "systemctl --user start sway-session.target"
                 '';
               };
               # niri

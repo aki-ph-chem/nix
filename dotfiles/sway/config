@@ -206,23 +206,6 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 
-### Status Bar: ###
-
-bar {
-    # position top
-
-    # When the status_command prints a new line to stdout, swaybar updates.
-    # The default just shows the current date and time.
-    # status_command while date +'%Y-%m-%d %I:%M:%S %p'; do sleep 1; done
-    swaybar_command waybar
-
-    colors {
-        statusline #ffffff
-        background #323232
-        inactive_workspace #32323200 #32323200 #5c5c5c
-    }
-}
-
 # tap to click for lap tocp touch pad
 # disable touchpad while typing
 input type:touchpad {
@@ -249,26 +232,6 @@ bindsym F3 exec pactl -- set-sink-volume @DEFAULT_SINK@ +5%
 bindsym F5 exec brightnessctl set 5%-
 bindsym F6 exec brightnessctl set 5%+
 
-exec wl-paste -t text --watch clipman store --no-persist
-
-# config of swayidle
-exec swayidle -w \
-    before-sleep 'swaylock \
-	--screenshots \
-	--clock \
-	--indicator \
-	--indicator-radius 100 \
-	--indicator-thickness 7 \
-	--effect-blur 7x5 \
-	--effect-vignette 0.5:0.5 \
-	--ring-color bb00cc \
-	--key-hl-color 880033 \
-	--line-color 00000000 \
-	--inside-color 00000088 \
-	--separator-color 00000000 \
-	--grace 2 \
-	--fade-in 1'
-
 # window opacity
 for_window [class=".*"] opacity 0.83
 for_window [app_id=".*"] opacity 0.83
@@ -278,8 +241,5 @@ client.focused #45adad #45adad #ffffff #45adad #45adad
 # gaps between tails
 gaps inner 5
 gaps outer 2
-
-# fcitx5
-exec fcitx5 &
 
 include /etc/sway/config.d/*
