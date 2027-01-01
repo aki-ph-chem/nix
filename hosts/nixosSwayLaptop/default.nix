@@ -69,7 +69,6 @@ nixpkgs.lib.nixosSystem {
         (import "${flakeRoot}/nixos/sway" { inherit pkgs userName; })
         "${flakeRoot}/nixos/kanshi"
         "${flakeRoot}/nixos/niri"
-        (import "${flakeRoot}/nixos/sway-related" { inherit pkgs userName; })
         (import "${flakeRoot}/nixos/sound" { inherit pkgs userName; })
         (import "${flakeRoot}/nixos/gpg" { inherit pkgs userName; })
         (import "${flakeRoot}/nixos/polkit" { inherit pkgs; })
@@ -89,6 +88,8 @@ nixpkgs.lib.nixosSystem {
               "${flakeRoot}/modules/cli-tools.nix"
               "${flakeRoot}/modules/git.nix"
               "${flakeRoot}/modules/i18n.nix"
+              "${flakeRoot}/nixos/sway/home-gestures.nix"
+              "${flakeRoot}/nixos/sway/home-services.nix"
               "${flakeRoot}/modules/nerd-fonts.nix"
               (import "${flakeRoot}/modules/shell.nix" { inherit pkgs shellConfigs; })
               (import "${flakeRoot}/modules/wezterm.nix" { inherit dotfiles; })
@@ -108,11 +109,6 @@ nixpkgs.lib.nixosSystem {
                   ${swayConfigBase}
                   # screen shot by flamegraph
                   bindsym Print exec flameshot gui -p $HOME/Pictures/ScreenShot/
-
-                  # start libinput-gestures
-                  exec libinput-gestures
-
-                  exec_always "systemctl --user start sway-session.target"
                 '';
               };
               # niri
@@ -143,10 +139,7 @@ nixpkgs.lib.nixosSystem {
               # config for libinput-gestures
               # ref: https://github.com/bulletmark/libinput-gestures
               ".config/libinput-gestures.conf" = {
-                text = ''
-                  gesture swipe left 3  swaymsg workspace next
-                  gesture swipe right 3 swaymsg workspace prev
-                '';
+                source = "${dotfiles}/sway/libinput-gestures.conf";
               };
 
             };
@@ -213,7 +206,7 @@ nixpkgs.lib.nixosSystem {
       ];
 
       # Enable touchpad support (enabled default in most desktopManager).
-      # services.libinput.enable = true;
+      services.libinput.enable = true;
 
       # Define a user account. Don't forget to set a password with ‘passwd’.
       users.users."${userName}" = {

@@ -76,6 +76,7 @@ nixpkgs.lib.nixosSystem {
               "${flakeRoot}/modules/cli-tools.nix"
               "${flakeRoot}/modules/git.nix"
               "${flakeRoot}/modules/i18n.nix"
+              "${flakeRoot}/nixos/sway/home-services.nix"
               "${flakeRoot}/modules/nerd-fonts.nix"
               (import "${flakeRoot}/modules/shell.nix" { inherit pkgs shellConfigs; })
               (import "${flakeRoot}/modules/wezterm.nix" { inherit dotfiles; })
@@ -105,6 +106,11 @@ nixpkgs.lib.nixosSystem {
               # rofi
               ".config/rofi" = {
                 source = "${dotfiles}/rofi";
+                recursive = true;
+              };
+              # kanshi
+              ".config/kanshi" = {
+                source = "${dotfiles}/sway/kanshi";
                 recursive = true;
               };
               # wlogout
