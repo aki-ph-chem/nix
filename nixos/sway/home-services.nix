@@ -79,8 +79,9 @@ in
     Install.WantedBy = lib.mkForce [ swaySessionTarget ];
   };
 
-  # Sway does not run XDG autostart. Hide Fcitx's entry anyway so another
-  # XDG session cannot start a second daemon alongside the service.
+  # Sway does not run XDG autostart, but Niri does and also runs its own
+  # fcitx5 service. Hide Fcitx's entry so neither session starts a second
+  # daemon through XDG autostart.
   xdg.configFile."autostart/org.fcitx.Fcitx5.desktop".text = ''
     [Desktop Entry]
     Type=Application
