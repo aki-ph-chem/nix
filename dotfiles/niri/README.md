@@ -29,11 +29,20 @@ niri-session -l
 
 ## Services
 
-- `waybar` - highly customizable Wayland bar for Sway 
-- `waypaper --restore` — wallpaper
-- `wl-paste -t text --watch clipman store --no-persist` — clipboard manager
-- `swayidle -w` — idle management
-- `fcitx5 &` — input method
+Session daemons run as systemd user units attached to `niri.service`:
+
+- `waybar-niri.service` — Waybar using `~/.config/niri/waybar`
+- `swayidle-niri.service` — idle management and screen lock before sleep
+- `clipman-niri.service` — clipboard manager
+- `fcitx5-niri.service` — input method
+- `kanshi-niri.service` — output configuration
+
+These units are started only when Niri is launched through `niri-session`
+(the display-manager entry or `niri-session -l`). Starting `niri` directly
+does not start them.
+
+`waypaper --restore` remains a startup action in `config.kdl`; it selects the
+wallpaper and replaces `swaybg`, so it is not supervised as a service.
 
 ## Appearance
 

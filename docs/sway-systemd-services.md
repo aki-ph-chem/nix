@@ -2,7 +2,9 @@
 
 This document describes how the NixOS Sway hosts in this repository run their
 session daemons under the systemd user manager. The scope is Sway on the NixOS
-hosts. Niri and the Arch configurations are separate.
+hosts. Niri is described in
+[`niri-systemd-services.md`](niri-systemd-services.md); the Arch configurations
+are separate.
 
 ## Goals
 
@@ -19,19 +21,20 @@ manager or from a terminal.
 ## Session ownership
 
 `graphical-session.target` is the common parent for graphical sessions, not a
-marker for a particular compositor. Both `sway-session.target` and
-`niri-session.target` bind to it. Starting a session target can therefore start
-the parent, while stopping the session target leaves the parent alone.
+marker for a particular compositor. Both `sway-session.target` and Niri's
+`niri.service` bind to it. Starting a session target or unit can therefore
+start the parent, while stopping the session target leaves the parent alone.
 
 A service that is wanted by `graphical-session.target` can be started by either
 compositor, and may remain active after Sway stops. Sway-specific units must
-therefore use `sway-session.target` as their only session target.
+therefore use `sway-session.target` as their only session target. Niri units
+similarly use `niri.service`; see the Niri document.
 
 ```mermaid
 flowchart TD
     family["graphical-session.target"]
     sway["sway-session.target"]
-    niri["niri-session.target"]
+    niri["niri.service"]
 
     sway -->|"BindsTo"| family
     niri -->|"BindsTo"| family
@@ -62,8 +65,6 @@ flowchart TD
     gestures -->|"PartOf"| sway
     watch -->|"PartOf"| sway
 
-    niri_kanshi["kanshi-niri.service"]
-    niri -->|"WantedBy"| niri_kanshi
 ```
 
 `WantedBy` starts a unit with the Sway target. `PartOf` propagates a stop to the
@@ -96,9 +97,11 @@ keeps reading `~/.config/waybar`; enabling Home Manager's service does not
 replace that configuration with generated settings.
 
 The Kanshi profile file remains in
-[`dotfiles/sway/kanshi/config`](../dotfiles/sway/kanshi/config). The Niri unit
-for Kanshi stays separate, so one unit is never started by both session
-targets.
+[`dotfiles/sway/kanshi/config`](../dotfiles/sway/kanshi/config). Niri's
+`kanshi-niri.service` is declared in
+[`nixos/niri/home-services.nix`](../nixos/niri/home-services.nix) and is
+separate from Sway's `kanshi.service`, so one unit is never started by both
+sessions.
 
 ## Starting a session
 
@@ -189,20 +192,20 @@ restart policy or `Restart=on-failure`, as listed above.
 
 ## Niri boundary
 
-At the time of writing, Niri still starts Waybar and most other session
-programs directly from its configuration. Niri's Waybar uses a different
-configuration file and is not a systemd unit. Since the Sway units are attached
-only to `sway-session.target`, starting Niri does not start them.
+Niri session daemons are managed separately; see
+[`niri-systemd-services.md`](niri-systemd-services.md). They use Niri-specific
+unit names such as `waybar-niri.service` and `kanshi-niri.service`, are wanted
+by `niri.service`, and are not attached to `sway-session.target`. Starting
+Sway therefore does not start the Niri units, and starting Niri does not start
+the Sway units.
 
-Kanshi is the exception: Niri has its own `kanshi-niri.service`, which remains
-bound to the Niri session target. Both sessions read the same dotfile
-configuration, but their services have different owners.
+Both sessions read shared dotfiles such as the Kanshi configuration, but their
+services have different owners. `graphical-session.target` remains shared:
+Niri's `niri.service` binds to it and `sway-session.target` binds to it, so a
+session-specific unit must not be wanted by that shared target.
 
-If Niri services are migrated later, each session should get its own unit
-names and bind them to `niri.service`, rather than adding them to the Sway
-target or sharing one unit across both session targets. Niri's own `niri.service`
-and `niri-session` integration already manage the compositor and its
-environment.
+The repository no longer defines a custom `niri-session.target`; `niri.service`
+is the upstream unit started by the `niri-session` launcher.
 
 ## Things that are not services
 
@@ -242,6 +245,6 @@ through the user's `input` group membership. A systemd user manager captures
 the user's supplementary groups when the login session starts, so a newly
 added group requires a full logout and login before the service can use it.
 
-Only one Sway session per user is the supported case. Starting Sway and Niri
-at the same time would mean two graphical sessions and is outside this
-arrangement.
+Only one graphical session per user (Sway or Niri) is the supported case.
+Starting Sway and Niri at the same time would mean two graphical sessions and
+is outside this arrangement.
