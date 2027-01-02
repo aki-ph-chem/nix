@@ -67,7 +67,6 @@ nixpkgs.lib.nixosSystem {
       imports = [
         (import "${flakeRoot}/nixos/fonts" { inherit pkgs; })
         (import "${flakeRoot}/nixos/sway" { inherit pkgs userName; })
-        "${flakeRoot}/nixos/kanshi"
         "${flakeRoot}/nixos/niri"
         (import "${flakeRoot}/nixos/sound" { inherit pkgs userName; })
         (import "${flakeRoot}/nixos/gpg" { inherit pkgs userName; })
@@ -90,6 +89,7 @@ nixpkgs.lib.nixosSystem {
               "${flakeRoot}/modules/i18n.nix"
               "${flakeRoot}/nixos/sway/home-gestures.nix"
               "${flakeRoot}/nixos/sway/home-services.nix"
+              "${flakeRoot}/nixos/niri/home-services.nix"
               "${flakeRoot}/modules/nerd-fonts.nix"
               (import "${flakeRoot}/modules/shell.nix" { inherit pkgs shellConfigs; })
               (import "${flakeRoot}/modules/wezterm.nix" { inherit dotfiles; })
